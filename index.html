@@ -3,197 +3,108 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FlowApp</title>
+    <title>FlowApp - AI Workspace</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-gray-900">
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100">
 
-    <!-- navbar - glass effect -->
-    <div class="fixed top-0 left-0 right-0 bg-white/10 backdrop-blur-md border-b border-white/20 z-50">
+    <!-- STICKY NAVBAR -->
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-sm shadow-sm">
         <div class="max-w-6xl mx-auto px-4 py-4">
             <div class="flex justify-between items-center">
-                <div class="text-2xl font-bold text-white">FlowApp</div>
-                <div class="hidden md:flex gap-6 text-white">
-                    <a href="#">Features</a>
-                    <a href="#">Pricing</a>
-                    <a href="#">Reviews</a>
+                <div class="text-2xl font-bold">
+                    <span class="text-indigo-600">+</span> Project
                 </div>
-                <a href="#" class="bg-blue-600 text-white px-4 py-2 rounded-lg">Get Started</a>
-                <button id="menuBtn" class="md:hidden text-white text-2xl">☰</button>
+                <div class="hidden md:flex gap-8">
+                    <a href="#" class="text-gray-600">Product</a>
+                    <a href="#" class="text-gray-600">Solutions</a>
+                    <a href="#" class="text-gray-600">Resources</a>
+                    <a href="#" class="text-gray-600">Pricing</a>
+                    <a href="#" class="text-gray-600">Log in</a>
+                </div>
+                <a href="#" class="hidden md:block bg-indigo-600 text-white px-5 py-2 rounded-lg">Get AI free</a>
+                <button id="menuBtn" class="md:hidden text-2xl">☰</button>
             </div>
-            <div id="mobileMenu" class="hidden mt-4 space-y-2 text-white">
-                <a href="#" class="block py-2">Features</a>
-                <a href="#" class="block py-2">Pricing</a>
-                <a href="#" class="block py-2">Reviews</a>
+            <div id="mobileMenu" class="hidden md:hidden mt-4 space-y-3">
+                <a href="#" class="block">Product</a>
+                <a href="#" class="block">Solutions</a>
+                <a href="#" class="block">Resources</a>
+                <a href="#" class="block">Pricing</a>
+                <a href="#" class="block">Log in</a>
+                <a href="#" class="block bg-indigo-600 text-white text-center py-2 rounded-lg">Get AI free</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO + DASHBOARD -->
+    <div class="max-w-6xl mx-auto px-4 py-16">
+        <div class="text-center">
+            <h1 class="text-5xl font-bold">
+                Write, plan, share.<br>
+                <span class="text-indigo-600">With AI at your side.</span>
+            </h1>
+            <p class="text-xl text-gray-600 mt-6 max-w-2xl mx-auto">
+                It is the connected workspace where better, faster work happens. Now with AI.
+            </p>
+            <div class="flex gap-4 justify-center mt-8">
+                <a href="#" class="bg-indigo-600 text-white px-6 py-3 rounded-xl">Get AI free</a>
+                <a href="#" class="border border-gray-300 text-gray-700 px-6 py-3 rounded-xl">Request a demo</a>
+            </div>
+            <div class="inline-flex items-center gap-2 bg-indigo-50 px-4 py-2 rounded-full text-indigo-600 text-sm mt-8">
+                <span class="w-2 h-2 bg-indigo-600 rounded-full"></span>
+                To make connections today.
+            </div>
+        </div>
+
+        <!-- DASHBOARD WITH FLOATING CARDS -->
+        <div class="relative max-w-md mx-auto mt-16">
+            <div class="bg-white rounded-2xl shadow-2xl p-5">
+                <div class="flex gap-2 pb-3 border-b">
+                    <div class="w-3 h-3 rounded-full bg-red-400"></div>
+                    <div class="w-3 h-3 rounded-full bg-yellow-400"></div>
+                    <div class="w-3 h-3 rounded-full bg-green-400"></div>
+                    <span class="text-xs text-gray-400 ml-2">Dashboard</span>
+                </div>
+                <div class="mt-4 bg-indigo-50 rounded-xl p-8 text-center">
+                    <div class="text-4xl mb-2">📊</div>
+                    <p class="text-gray-500">Project Overview</p>
+                </div>
+            </div>
+
+            <div class="absolute -top-5 -right-3 bg-white rounded-xl shadow-lg p-3 w-44">
+                <div class="flex items-center gap-2"><span>📋</span><span class="font-semibold text-sm">Tasks</span></div>
+                <p class="text-2xl font-bold text-indigo-600">12</p>
+                <p class="text-xs text-gray-500">tasks completed today</p>
+            </div>
+
+            <div class="absolute -bottom-5 -left-3 bg-white rounded-xl shadow-lg p-3 w-44">
+                <div class="flex items-center gap-2"><span>📊</span><span class="font-semibold text-sm">Status</span></div>
+                <p class="text-lg font-bold text-green-600">On Track</p>
+                <p class="text-xs text-gray-500">project milestone</p>
+            </div>
+
+            <div class="absolute top-1/3 -right-4 bg-white rounded-xl shadow-lg p-3 w-44">
+                <div class="flex items-center gap-2"><span>👥</span><span class="font-semibold text-sm">Team</span></div>
+                <p class="text-2xl font-bold text-purple-600">+5</p>
+                <p class="text-xs text-gray-500">online now</p>
             </div>
         </div>
     </div>
 
-    <!-- hero section -->
-    <div class="pt-32 pb-20 text-center px-4">
-        <h1 class="text-5xl font-bold text-white">
-            Build Faster With <br>
-            <span class="text-blue-400">FlowApp AI</span>
-        </h1>
-        <p class="text-gray-300 text-xl max-w-2xl mx-auto mt-4">
-            The all-in-one platform for teams to collaborate and scale.
-        </p>
-        <div class="flex gap-4 justify-center mt-8">
-            <a href="#" class="bg-blue-600 text-white px-6 py-3 rounded-lg">Start Free Trial</a>
-            <a href="#" class="border border-white text-white px-6 py-3 rounded-lg">Watch Demo</a>
-        </div>
-        <!-- dashboard preview -->
-        <div class="max-w-3xl mx-auto mt-16 bg-gray-800 rounded-2xl p-4">
-            <div class="flex gap-2 mb-4">
-                <div class="w-3 h-3 rounded-full bg-red-500"></div>
-                <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
-                <div class="w-3 h-3 rounded-full bg-green-500"></div>
-            </div>
-            <div class="bg-gray-700 rounded-xl p-8 text-center">
-                <div class="text-5xl mb-2">📊</div>
-                <p class="text-gray-300">Dashboard Preview</p>
-            </div>
-        </div>
-        <!-- scroll arrow -->
-        <div class="absolute bottom-5 left-1/2 text-white text-2xl animate-bounce">↓</div>
-    </div>
-
-    <!-- features - simple grid -->
-    <div class="bg-gray-800 py-16">
-        <div class="max-w-6xl mx-auto px-4">
-            <h2 class="text-3xl font-bold text-center text-white mb-10">Powerful Features</h2>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                
-                <div class="bg-gray-700 rounded-xl p-6 text-center hover:scale-105 transition">
-                    <div class="text-5xl mb-3">🤖</div>
-                    <h3 class="text-xl font-bold text-white">AI Automation</h3>
-                    <p class="text-gray-300 text-sm">Smart workflows</p>
-                </div>
-                
-                <div class="bg-gray-700 rounded-xl p-6 text-center hover:scale-105 transition">
-                    <div class="text-5xl mb-3">⚡</div>
-                    <h3 class="text-xl font-bold text-white">Lightning Fast</h3>
-                    <p class="text-gray-300 text-sm">Speed optimized</p>
-                </div>
-                
-                <div class="bg-gray-700 rounded-xl p-6 text-center hover:scale-105 transition">
-                    <div class="text-5xl mb-3">🔒</div>
-                    <h3 class="text-xl font-bold text-white">Security</h3>
-                    <p class="text-gray-300 text-sm">Enterprise grade</p>
-                </div>
-                
-                <div class="bg-gray-700 rounded-xl p-6 text-center hover:scale-105 transition">
-                    <div class="text-5xl mb-3">📊</div>
-                    <h3 class="text-xl font-bold text-white">Analytics</h3>
-                    <p class="text-gray-300 text-sm">Real-time insights</p>
-                </div>
-                
-                <div class="bg-gray-700 rounded-xl p-6 text-center hover:scale-105 transition">
-                    <div class="text-5xl mb-3">🔄</div>
-                    <h3 class="text-xl font-bold text-white">Sync</h3>
-                    <p class="text-gray-300 text-sm">Real-time updates</p>
-                </div>
-                
-                <div class="bg-gray-700 rounded-xl p-6 text-center hover:scale-105 transition">
-                    <div class="text-5xl mb-3">👥</div>
-                    <h3 class="text-xl font-bold text-white">Team</h3>
-                    <p class="text-gray-300 text-sm">Collaboration</p>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- testimonials -->
-    <div class="py-16">
-        <div class="max-w-6xl mx-auto px-4">
-            <h2 class="text-3xl font-bold text-center text-white mb-10">What Users Say</h2>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                
-                <div class="bg-white/10 backdrop-blur rounded-xl p-6">
-                    <div class="text-yellow-400 text-lg mb-2">★★★★★</div>
-                    <p class="text-gray-200">"Great product! Saved us so much time."</p>
-                    <div class="flex items-center gap-3 mt-4">
-                        <div class="w-10 h-10 bg-blue-500 rounded-full"></div>
-                        <div>
-                            <div class="text-white font-semibold">Sarah</div>
-                            <div class="text-gray-400 text-sm">CEO</div>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="bg-white/10 backdrop-blur rounded-xl p-6 md:-mt-4">
-                    <div class="text-yellow-400 text-lg mb-2">★★★★★</div>
-                    <p class="text-gray-200">"Best platform we've ever used!"</p>
-                    <div class="flex items-center gap-3 mt-4">
-                        <div class="w-10 h-10 bg-purple-500 rounded-full"></div>
-                        <div>
-                            <div class="text-white font-semibold">Michael</div>
-                            <div class="text-gray-400 text-sm">Product Lead</div>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="bg-white/10 backdrop-blur rounded-xl p-6">
-                    <div class="text-yellow-400 text-lg mb-2">★★★★★</div>
-                    <p class="text-gray-200">"Amazing analytics and support!"</p>
-                    <div class="flex items-center gap-3 mt-4">
-                        <div class="w-10 h-10 bg-green-500 rounded-full"></div>
-                        <div>
-                            <div class="text-white font-semibold">Emily</div>
-                            <div class="text-gray-400 text-sm">Director</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- cta section -->
-    <div class="bg-blue-600 py-16 text-center">
-        <h2 class="text-3xl font-bold text-white mb-4">Ready to Start?</h2>
-        <p class="text-blue-100 mb-6">Join thousands of teams using FlowApp</p>
-        <a href="#" class="bg-white text-blue-600 px-6 py-3 rounded-lg font-semibold">Start Free Trial</a>
-        <p class="text-blue-100 text-sm mt-4">No credit card required</p>
-    </div>
-
-    <!-- footer -->
-    <div class="bg-gray-950 py-10 text-center text-gray-400">
-        <div class="max-w-6xl mx-auto px-4">
-            <div class="flex flex-col md:flex-row justify-between gap-6">
-                <div>
-                    <div class="text-xl font-bold text-white">FlowApp</div>
-                    <p class="text-sm">Build faster with AI</p>
-                </div>
-                <div class="flex gap-8 justify-center">
-                    <a href="#" class="hover:text-white">Product</a>
-                    <a href="#" class="hover:text-white">Company</a>
-                    <a href="#" class="hover:text-white">Legal</a>
-                </div>
-                <div class="flex gap-4 justify-center">
-                    <a href="#" class="hover:text-white">Twitter</a>
-                    <a href="#" class="hover:text-white">Facebook</a>
-                    <a href="#" class="hover:text-white">Instagram</a>
-                </div>
-            </div>
-            <div class="border-t border-gray-800 mt-8 pt-6 text-sm">
-                © 2026 FlowApp. All rights reserved.
-            </div>
-        </div>
+    <!-- FIXED CHAT -->
+    <div class="fixed bottom-6 right-6">
+        <button id="chatBtn" class="bg-indigo-600 text-white p-3 rounded-full shadow-lg">💬</button>
     </div>
 
     <script>
-        // mobile menu
         let btn = document.getElementById('menuBtn');
         let menu = document.getElementById('mobileMenu');
-        
         btn.onclick = function() {
-            if (menu.style.display === 'block') {
-                menu.style.display = 'none';
-                btn.innerHTML = '☰';
-            } else {
-                menu.style.display = 'block';
-                btn.innerHTML = '✕';
-            }
+            menu.classList.toggle('hidden');
+            btn.innerHTML = menu.classList.contains('hidden') ? '☰' : '✕';
+        };
+        document.getElementById('chatBtn').onclick = function() {
+            alert('Hello! Need help?');
         };
     </script>
 
