@@ -6,58 +6,83 @@
     <title>FlowApp - AI Workspace</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-gradient-to-br from-blue-50 to-indigo-100">
+<!-- orange to white gradient \-->
+<body class="bg-gradient-to-br from-orange-400 to-white">
 
-    <!-- STICKY NAVBAR -->
+    <!-- STICKY NAVBAR - stays at top when scrolling -->
     <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-sm shadow-sm">
         <div class="max-w-6xl mx-auto px-4 py-4">
             <div class="flex justify-between items-center">
+                <!-- logo with plus sign -->
                 <div class="text-2xl font-bold">
-                    <span class="text-indigo-600">+</span> Project
+                    <span class="text-orange-600">+</span> Project
                 </div>
+                <!-- desktop navigation links -->
                 <div class="hidden md:flex gap-8">
-                    <a href="#" class="text-gray-600">Product</a>
-                    <a href="#" class="text-gray-600">Solutions</a>
-                    <a href="#" class="text-gray-600">Resources</a>
-                    <a href="#" class="text-gray-600">Pricing</a>
-                    <a href="#" class="text-gray-600">Log in</a>
+                    <a href="#" class="text-gray-600 hover:text-orange-600">Product</a>
+                    <a href="#" class="text-gray-600 hover:text-orange-600">Solutions</a>
+                    <a href="#" class="text-gray-600 hover:text-orange-600">Resources</a>
+                    <a href="#" class="text-gray-600 hover:text-orange-600">Pricing</a>
+                    <a href="#" class="text-gray-600 hover:text-orange-600">Log in</a>
                 </div>
-                <a href="#" class="hidden md:block bg-indigo-600 text-white px-5 py-2 rounded-lg">Get AI free</a>
+                <!-- desktop get ai free button -->
+                <div class="hidden md:block">
+                    <a href="#" class="bg-orange-600 text-white px-5 py-2 rounded-lg hover:bg-orange-700">Get AI free</a>
+                </div>
+                <!-- mobile menu button -->
                 <button id="menuBtn" class="md:hidden text-2xl">☰</button>
             </div>
+            <!-- mobile menu - hidden at start -->
             <div id="mobileMenu" class="hidden md:hidden mt-4 space-y-3">
-                <a href="#" class="block">Product</a>
-                <a href="#" class="block">Solutions</a>
-                <a href="#" class="block">Resources</a>
-                <a href="#" class="block">Pricing</a>
-                <a href="#" class="block">Log in</a>
-                <a href="#" class="block bg-indigo-600 text-white text-center py-2 rounded-lg">Get AI free</a>
+                <a href="#" class="block text-gray-600 py-2">Product</a>
+                <a href="#" class="block text-gray-600 py-2">Solutions</a>
+                <a href="#" class="block text-gray-600 py-2">Resources</a>
+                <a href="#" class="block text-gray-600 py-2">Pricing</a>
+                <a href="#" class="block text-gray-600 py-2">Log in</a>
+                <a href="#" class="block bg-orange-600 text-white text-center py-2 rounded-lg">Get AI free</a>
             </div>
         </div>
     </nav>
 
-    <!-- HERO + DASHBOARD -->
+    <!-- HERO SECTION -->
     <div class="max-w-6xl mx-auto px-4 py-16">
+        
+        <!-- text content -->
         <div class="text-center">
-            <h1 class="text-5xl font-bold">
+            <!-- exact headline mentor wanted -->
+            <h1 class="text-5xl font-bold text-gray-900">
                 Write, plan, share.<br>
-                <span class="text-indigo-600">With AI at your side.</span>
+                <span class="text-orange-600">With AI at your side.</span>
             </h1>
-            <p class="text-xl text-gray-600 mt-6 max-w-2xl mx-auto">
+            <!--  description -->
+            <p class="text-xl text-gray-700 mt-6 max-w-2xl mx-auto">
                 It is the connected workspace where better, faster work happens. Now with AI.
             </p>
-            <div class="flex gap-4 justify-center mt-8">
-                <a href="#" class="bg-indigo-600 text-white px-6 py-3 rounded-xl">Get AI free</a>
-                <a href="#" class="border border-gray-300 text-gray-700 px-6 py-3 rounded-xl">Request a demo</a>
+            
+            <!-- CTA BUTTONS using relative/absolute (not flexbox) -->
+            <!-- mentor said use relative/absolute positioning -->
+            <div class="relative h-20 mt-8">
+                <a href="#" class="absolute left-1/2 transform -translate-x-48 bg-orange-600 text-white px-6 py-3 rounded-xl hover:bg-orange-700">
+                    Get AI free
+                </a>
+                <a href="#" class="absolute left-1/2 transform translate-x-8 border border-gray-400 text-gray-700 px-6 py-3 rounded-xl hover:border-orange-600 hover:text-orange-600">
+                    Request a demo
+                </a>
             </div>
-            <div class="inline-flex items-center gap-2 bg-indigo-50 px-4 py-2 rounded-full text-indigo-600 text-sm mt-8">
-                <span class="w-2 h-2 bg-indigo-600 rounded-full"></span>
+            
+            <!-- small tag line -->
+            <div class="inline-flex items-center gap-2 bg-orange-100 px-4 py-2 rounded-full text-orange-700 text-sm mt-8">
+                <span class="w-2 h-2 bg-orange-600 rounded-full"></span>
                 To make connections today.
             </div>
         </div>
 
         <!-- DASHBOARD WITH FLOATING CARDS -->
+        <!-- RELATIVE parent - needed for absolute children -->
+        <!-- i learned: without this, cards go to top of page -->
         <div class="relative max-w-md mx-auto mt-16">
+            
+            <!-- main dashboard card -->
             <div class="bg-white rounded-2xl shadow-2xl p-5">
                 <div class="flex gap-2 pb-3 border-b">
                     <div class="w-3 h-3 rounded-full bg-red-400"></div>
@@ -65,46 +90,73 @@
                     <div class="w-3 h-3 rounded-full bg-green-400"></div>
                     <span class="text-xs text-gray-400 ml-2">Dashboard</span>
                 </div>
-                <div class="mt-4 bg-indigo-50 rounded-xl p-8 text-center">
+                <div class="mt-4 bg-orange-50 rounded-xl p-8 text-center">
                     <div class="text-4xl mb-2">📊</div>
                     <p class="text-gray-500">Project Overview</p>
                 </div>
             </div>
 
-            <div class="absolute -top-5 -right-3 bg-white rounded-xl shadow-lg p-3 w-44">
-                <div class="flex items-center gap-2"><span>📋</span><span class="font-semibold text-sm">Tasks</span></div>
-                <p class="text-2xl font-bold text-indigo-600">12</p>
+            <!-- FLOATING CARD 1 - Tasks (absolute positioning) -->
+            <!-- z-20 so it stays above other cards -->
+            <div class="absolute -top-5 -right-3 bg-white rounded-xl shadow-lg p-3 w-44 z-20">
+                <div class="flex items-center gap-2">
+                    <span>📋</span>
+                    <span class="font-semibold text-sm">Tasks</span>
+                </div>
+                <p class="text-2xl font-bold text-orange-600">12</p>
                 <p class="text-xs text-gray-500">tasks completed today</p>
             </div>
 
-            <div class="absolute -bottom-5 -left-3 bg-white rounded-xl shadow-lg p-3 w-44">
-                <div class="flex items-center gap-2"><span>📊</span><span class="font-semibold text-sm">Status</span></div>
+            <!-- FLOATING CARD 2 - Status (absolute positioning) -->
+            <div class="absolute -bottom-5 -left-3 bg-white rounded-xl shadow-lg p-3 w-44 z-10">
+                <div class="flex items-center gap-2">
+                    <span>📊</span>
+                    <span class="font-semibold text-sm">Status</span>
+                </div>
                 <p class="text-lg font-bold text-green-600">On Track</p>
                 <p class="text-xs text-gray-500">project milestone</p>
             </div>
 
-            <div class="absolute top-1/3 -right-4 bg-white rounded-xl shadow-lg p-3 w-44">
-                <div class="flex items-center gap-2"><span>👥</span><span class="font-semibold text-sm">Team</span></div>
+            <!-- FLOATING CARD 3 - Team (absolute positioning) -->
+            <!-- z-30 so it stays on top of everything -->
+            <div class="absolute top-1/3 -right-4 bg-white rounded-xl shadow-lg p-3 w-44 z-30">
+                <div class="flex items-center gap-2">
+                    <span>👥</span>
+                    <span class="font-semibold text-sm">Team</span>
+                </div>
                 <p class="text-2xl font-bold text-purple-600">+5</p>
                 <p class="text-xs text-gray-500">online now</p>
             </div>
         </div>
     </div>
 
-    <!-- FIXED CHAT -->
-    <div class="fixed bottom-6 right-6">
-        <button id="chatBtn" class="bg-indigo-600 text-white p-3 rounded-full shadow-lg">💬</button>
+    <!-- FIXED CHAT WIDGET - always in bottom-right corner -->
+    <div class="fixed bottom-6 right-6 z-50">
+        <button id="chatBtn" class="bg-orange-600 text-white p-3 rounded-full shadow-lg hover:bg-orange-700">
+            💬
+        </button>
     </div>
 
+    <!-- simple javascript -\-->
     <script>
-        let btn = document.getElementById('menuBtn');
-        let menu = document.getElementById('mobileMenu');
-        btn.onclick = function() {
-            menu.classList.toggle('hidden');
-            btn.innerHTML = menu.classList.contains('hidden') ? '☰' : '✕';
+        // mobile menu toggle
+        let menuBtn = document.getElementById('menuBtn');
+        let mobileMenu = document.getElementById('mobileMenu');
+        
+        menuBtn.onclick = function() {
+            if (mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.remove('hidden');
+                menuBtn.innerHTML = '✕';
+            } else {
+                mobileMenu.classList.add('hidden');
+                menuBtn.innerHTML = '☰';
+            }
         };
-        document.getElementById('chatBtn').onclick = function() {
-            alert('Hello! Need help?');
+        
+        // chat button alert
+        let chatBtn = document.getElementById('chatBtn');
+        chatBtn.onclick = function() {
+            alert('Hello! Need help with your workspace?');
         };
     </script>
 
